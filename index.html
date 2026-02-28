@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>Space Design</title>
+  <meta name="description" content="설명">
+  <meta name="keywords" content="키워드1, 키워드2">
+  <meta property="og:image" content="">
+  <meta name="viewport" content="width=device-width, user-scalable=no">
+  <link rel="stylesheet" href="style.css">
+
+<!--   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Noto+Serif+KR:wght@200..900&family=Playwrite+NZ+Basic:wght@100..400&display=swap" rel="stylesheet"> -->
+
+  <link rel="icon" type="image/png" href="">
+</head>
+
+<body>
+  <!-- 탭(해시 기반) -->
+  <nav class="tabs">
+    <a class="tab stay" href="#stay" data-tab="stay">Stay</a>
+    <a class="tab cafe" href="#cafe" data-tab="cafe">Cafe</a>
+  </nav>
+
+  <!-- STAY 섹션 -->
+  <section id="stay" class="page-section" data-page="stay">
+    <header class="top">
+      <div class="header_inner">
+        <img src="photo/stay_9.jpg" class="header_image_stay" alt="Stay header">
+
+        <div class="header_text">
+
+          <h2 class="header_title">Home of little women</h2><br>
+          <span class="idea_label">Idea note</span>
+
+          <p class="header_desc">
+            소설 ‘작은 아씨들’ 속 네 자매의 집에 자신의 욕망을 실현할 수 있는 공간이 충분히 존재했다면 어땠을까.
+            빈티지한 우드톤의 가구와 조명, 민트 컬러를 포인트 삼아 구현된 세 개의 방과 거실은 각각 그림을 그리고 읽고 쓰고 듣고 나누는 것에 집중할 수 있도록 만들었다. 누구나 어린 시절엔 작가이자 연주자였음을 떠올리며∙∙∙
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <hr>
+
+    <main class="wrap">
+      <section class="masonry" aria-label="Stay image gallery">
+        <figure class="tile"><img src="stay_1.jpg" alt=""></figure>
+
+        <div class="spacer"></div>
+        <figure class="tile"><img src="stay_2.jpg" alt=""></figure>
+        <figure class="tile"><img src="stay_3.jpg" alt=""></figure>
+        <div class="spacer"></div>
+        <figure class="tile"><img src="stay_4.jpg" alt=""></figure>
+        <figure class="tile"><img src="stay_5.jpg" alt=""></figure>
+        <div class="spacer"></div>
+
+        <figure class="tile"><img src="stay_6.jpg" alt=""></figure>
+        <div class="spacer"></div>
+        <figure class="tile"><img src="stay_7.jpg" alt=""></figure>
+        <div class="spacer"></div>
+        <div class="spacer"></div>
+
+        <figure class="tile"><img src="stay_8.jpg" alt=""></figure>
+      </section>
+    </main>
+  </section>
+
+  <!-- CAFE 섹션 -->
+  <section id="cafe" class="page-section" data-page="cafe">
+    <header class="top">
+      <div class="header_inner">
+        <img src="photo/cafe_8.jpg" class="header_image_cafe" alt="Cafe header">
+
+        <div class="header_text">
+          <h2 class="header_title">A small cave</h2><br>
+          <span class="idea_label">Idea note</span>
+          <p class="header_desc">
+            깊은 숲속, 우연히 발견한 구멍은 작은 동굴의 입구였고 공명하는 하나의 거대한 돌이었다.
+            숨으면서 동시에 펼쳐지는, 죽어있지만 살아있는, 트이기 위해 숨어드는 아지트 같은 곳. 
+            자연으로 도망치다 만난 음침하고 을씨년스러운 숲의 모퉁이가 무섭기보다 일종의 결계처럼 느껴졌다.
+            기대어 앉아 나무와 돌의 틈새를 비집고 나를 따라오는 빛을 응시한다. 
+            </p>
+        </div>
+      </div>
+    </header>
+
+    <hr>
+
+    <main class="wrap">
+      <section class="masonry" aria-label="Cafe image gallery">
+        <figure class="tile"><img src="cafe_1.jpg" alt=""></figure>
+        <figure class="tile"><img src="cafe_2.jpg" alt=""></figure>
+        <figure class="tile"><img src="cafe_3.jpg" alt=""></figure>
+        <figure class="tile"><img src="cafe_4.jpg" alt=""></figure>
+        <figure class="tile"><img src="cafe_5.jpg" alt=""></figure>
+        <figure class="tile"><img src="cafe_6.jpg" alt=""></figure>
+        <div class="spacer"></div>
+        <figure class="tile"><img src="cafe_7.jpg" alt=""></figure>
+      </section>
+    </main>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox__backdrop" data-close="1"></div>
+    <img class="lightbox__img" id="lightboxImg" alt="">
+    <button class="lightbox__close" type="button" aria-label="Close" data-close="1">×</button>
+  </div>
+
+  <script>
+    (function () {
+      const sections = Array.from(document.querySelectorAll(".page-section"));
+      const tabs = Array.from(document.querySelectorAll(".tab"));
+
+      function show(page) {
+        sections.forEach(sec => {
+          sec.style.display = (sec.dataset.page === page) ? "" : "none";
+        });
+        tabs.forEach(a => {
+          a.classList.toggle("is-active", a.dataset.tab === page);
+        });
+      }
+
+      function currentPageFromHash() {
+        const h = (location.hash || "#stay").replace("#", "");
+        return (h === "cafe" || h === "stay") ? h : "stay";
+      }
+
+      window.addEventListener("hashchange", () => show(currentPageFromHash()));
+
+      // 초기 표시
+      show(currentPageFromHash());
+    })();
+
+    (function () {
+      const sections = Array.from(document.querySelectorAll(".page-section"));
+      const tabs = Array.from(document.querySelectorAll(".tab"));
+
+      function show(page) {
+        sections.forEach(sec => {
+          sec.style.display = (sec.dataset.page === page) ? "" : "none";
+        });
+        tabs.forEach(a => {
+          a.classList.toggle("is-active", a.dataset.tab === page);
+        });
+      }
+
+      function currentPageFromHash() {
+        const h = (location.hash || "#stay").replace("#", "");
+        return (h === "cafe" || h === "stay") ? h : "stay";
+      }
+
+      window.addEventListener("hashchange", () => show(currentPageFromHash()));
+      show(currentPageFromHash());
+
+      // ====== Lightbox 추가 ======
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+
+      function openLightbox(src, alt) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || "";
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.classList.add("no-scroll");
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+        lightboxImg.src = "";
+        document.body.classList.remove("no-scroll");
+      }
+
+      // 갤러리 이미지 클릭(이벤트 위임)
+      document.addEventListener("click", (e) => {
+        const img = e.target.closest(".tile img");
+        if (img) {
+          e.preventDefault();
+          openLightbox(img.src, img.alt);
+          return;
+        }
+        if (e.target.closest("[data-close='1']")) {
+          closeLightbox();
+        }
+      });
+
+      // ESC 닫기
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+
+
+</body>
+</html>

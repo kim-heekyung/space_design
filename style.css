@@ -1,0 +1,219 @@
+		*{
+ margin : 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+
+@font-face {
+  font-family: "Necto Mono";
+  src:
+    url("./fonts/Necto-Mono.woff2") format("woff2"),
+    url("./fonts/Necto-Mono.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+body {
+    /*margin: 20px;*/
+    max-width: 1100px;
+    margin: auto;
+}
+
+.tabs{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 24px 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.tab{
+  display: inline-block;
+  padding: 8px 14px;
+  /*border: 1px solid rgba(0,0,0,0.25);*/
+  /*border-radius: 999px;*/
+  text-decoration: none;
+  color: inherit;
+  font-size: 14px;
+  line-height: 1;
+  font-family: "Necto Mono", monospace;
+}
+
+.tab:hover{
+  transform: translateY(-1px);
+}
+
+.tab.is-active{
+  border-color: rgba(0,0,0,0.9);
+  font-weight: 600;
+}
+
+.tab.is-active[data-tab="stay"]{
+  background: #d57676;
+  color: white;
+}
+
+.tab.is-active[data-tab="cafe"]{
+  background: #778899;
+  color: white;
+}
+
+
+/* 상단 제목 영역(비워둠) */
+.top {
+  height: auto;          /* 비워둘 공간 */
+  max-width: 1100px;
+  padding: 24px;
+  margin: 0 auto;
+}
+
+.header_image {
+/*  height: 300px;             
+  width: auto;              
+  opacity: 0.9; */            
+  /*border: 5px solid #d57676;*/
+}
+
+.header_image_stay {
+    height: 300px;             
+  width: auto;              
+  opacity: 0.9; 
+  border: 5px solid #d57676;
+}
+
+.header_image_cafe {
+  height: 300px;             
+  width: auto;              
+  opacity: 0.9; 
+  border: 5px solid #778899;
+}
+
+.header_inner {
+  display: flex;
+  align-items: flex-end; /* 이미지 상단 기준 정렬 */
+  gap: 32px;               /* 이미지와 글 사이 간격 */
+}
+
+.header_text {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	max-width: 500px;
+}
+
+.header_title {
+  max-width: 500px;
+  line-height: 1.6;
+  font-size: 15px;
+  font-family: "Necto Mono", monospace;
+}
+
+.header_desc {
+  max-width: 500px;
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Masonry: 비율 제각각이어도 그대로 쌓임 */
+.masonry {
+  column-count: 3;
+  column-gap: 16px;
+}
+
+.tile {
+  margin: 0 0 16px;
+  break-inside: avoid; /* 컬럼 쪼개지지 않게 */
+  /*border-radius: 12px;*/
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.tile img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;   /* 안 잘림 대신 여백 가능 */
+  background: #fff;      /* 여백 색(액자색) */
+}
+
+.spacer {
+  height: 120px;
+  break-inside: avoid;
+}
+
+
+/* Lightbox */
+.lightbox{
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  z-index: 9999;
+}
+
+.lightbox.is-open{
+  display: grid;
+}
+
+.lightbox__backdrop{
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.72);
+}
+
+.lightbox__img{
+  position: relative;
+  max-width: min(92vw, 1100px);
+  max-height: 88vh;
+  object-fit: contain;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.lightbox__close{
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(0,0,0,0.35);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.no-scroll{
+  overflow: hidden;
+}
+
+.idea_label{
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  opacity: 0.4;
+  font-family: "Necto Mono", monospace;
+}
+
+/* 반응형 */
+@media (max-width: 900px) {
+  .masonry { column-count: 2; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 16px; }
+  .masonry { column-count: 1; }
+}
+
+
+@media screen and (max-width: 704px) {
+
+}
